@@ -494,7 +494,9 @@ const dlBoxes=()=>S.dl&&Array.isArray(S.dl.boxes)?S.dl.boxes:Object.keys(DKS).ma
 const dkInfo=k=>{const b=((S.DL&&S.DL.boxes)||[]).concat(dlBoxes()).find(z=>z.id===k);if(b)return[b.icon,b.title,DKS[k]&&b.title===DKS[k][1]?DKS[k][2]:""];const d=DKS[k]||DKS.devotion;return[d[0],d[1],d[2]]};
 const dlNew=k=>{const b=dlBoxes().find(z=>z.id===k),x=b&&b.item,td=bpToday();return !!(x&&x.d===td&&dlSeen()[k]!==td)};
 function dlMenu(){const td=bpToday();if(S.dl&&S.dl.date===td&&Date.now()-(S.dlAt||0)<600000)return;S.dlAt=Date.now();run0("getDaily").then(d=>{const ch=JSON.stringify(d)!==JSON.stringify(S.dl);S.dl=d;if(ch&&S.v==="home"&&S.step==="menu")rHome()}).catch(()=>{})}
-const dlShare=(k,x)=>{const K=dkInfo(k);return `🙏 ${K[1]}\n\n${x.t?"*"+x.t+"*\n\n":""}${dlPlain(dtSplit(x.x).x)}\n\n🌐 Visit The Prince of Life Ministries 👇\n${appLink()}`};
+/* భద్రత: ఏ కారణంతోనైనా ఖాళీ "**" గుర్తులు మిగిలితే తీసేస్తుంది */
+const waClean=t=>String(t).replace(/[\u200b-\u200d\ufeff]/g,m=>m==="\u200b"||m==="\ufeff"?"":m).replace(/\*{2,}/g,"").split("\n").map(l=>/^[\s*\u200c\u200d]*$/.test(l)?"":l).join("\n").replace(/\n{3,}/g,"\n\n").trim();
+const dlShare=(k,x)=>{const K=dkInfo(k);return waClean(`🙏 ${K[1]}\n\n${x.t?"*"+x.t+"*\n\n":""}${dlPlain(dtSplit(x.x).x)}\n\n🌐 Visit The Prince of Life Ministries 👇\n${appLink()}`)};
 function rDaily(){const k=S.dk,K=dkInfo(k),td=bpToday();
 const back='<button id="db" style="width:100%;margin-bottom:8px">← మెనూ / Menu</button>',goBack=()=>{S.v="home";S.step="menu";nav();render()};
 if(!S.dl||S.dl.date!==td||Date.now()-(S.dlAt||0)>600000){app.innerHTML=back+'<div class="card center">లోడ్ అవుతోంది…</div>';$("#db").onclick=goBack;
