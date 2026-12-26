@@ -189,6 +189,22 @@ button.p{background:linear-gradient(135deg,#a67c2e,#e3c36b);color:#2a1647}button
 .bsel2{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;gap:8px;align-items:center;justify-content:center;padding:10px 10px calc(10px + env(safe-area-inset-bottom,0px));background:#2a1647;border-top:1px solid var(--gold)}
 mark{background:#e3c36b;color:#2a1647;border-radius:3px;padding:0 2px}.bcr{font-size:12px;color:var(--mu);text-align:center;line-height:1.5;margin-top:12px}.bcr a{color:var(--gold)}
 .nmb{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px;margin-bottom:10px;border:1.5px solid var(--gold);border-radius:14px;background:linear-gradient(135deg,#3b2570,#2c1d58);box-shadow:0 3px 10px rgba(0,0,0,.35);font-size:17px;-webkit-tap-highlight-color:transparent}.nmb:last-child{margin-bottom:0}.nmb:active{transform:scale(.97);background:#4a3510}.nmb2{background:transparent;border-style:dashed;font-size:15px;color:var(--mu)}.item.nmb.nmb2{background:#4a3485;border:2px dashed #f6e3a1;color:#fff;font-weight:700;font-size:16px}.nga{font-size:28px;line-height:1;color:var(--gold);font-weight:700}
+
+/* --- మెనూ టైల్స్: నొక్కే బటన్లలా ఉబ్బెత్తుగా --- */
+.tiles{row-gap:16px;margin-bottom:18px}
+.tiles .tile{--c:#8a6d2f;--f:#33245c;--e:#5c4718;border:2px solid var(--c);background:linear-gradient(180deg,var(--f),#1f1440 75%);box-shadow:inset 0 2px 0 rgba(255,255,255,.22),inset 0 -8px 14px rgba(0,0,0,.25),0 6px 0 var(--e),0 11px 14px rgba(0,0,0,.5);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:translate .08s,box-shadow .08s,filter .08s}
+.tiles .tile:nth-child(9n+2){--c:#4f9fe0;--f:#2b3566;--e:#2a6aa3}
+.tiles .tile:nth-child(9n+3){--c:#e08a3c;--f:#46304a;--e:#a05a1c}
+.tiles .tile:nth-child(9n+4){--c:#d86aa5;--f:#472762;--e:#99386d}
+.tiles .tile:nth-child(9n+5){--c:#3fae6a;--f:#1f3d52;--e:#23703f}
+.tiles .tile:nth-child(9n+6){--c:#9a7be8;--f:#3a2a70;--e:#634ab0}
+.tiles .tile:nth-child(9n+7){--c:#2fb5b0;--f:#1d3b5c;--e:#187673}
+.tiles .tile:nth-child(9n+8){--c:#a8c93a;--f:#35394a;--e:#6e8720}
+.tiles .tile:nth-child(9n+9){--c:#e0644f;--f:#47274a;--e:#9b3a29}
+.tiles .tile.tshine{border-color:transparent;background:linear-gradient(180deg,#4a3668,#1f1440 75%) padding-box,linear-gradient(115deg,#a67c2e,#fff1b8,#c99a3b,#fff7d6,#a67c2e) border-box;background-size:100% 100%,300% 300%}
+@keyframes tglow{0%,100%{box-shadow:inset 0 2px 0 rgba(255,255,255,.22),0 6px 0 #8a6a24,0 11px 14px rgba(0,0,0,.5),0 0 6px rgba(224,180,90,.25)}50%{box-shadow:inset 0 2px 0 rgba(255,255,255,.22),0 6px 0 #8a6a24,0 11px 14px rgba(0,0,0,.5),0 0 20px rgba(246,227,161,.8)}}
+.tiles .tile:active{translate:0 5px;filter:brightness(1.3);box-shadow:inset 0 2px 6px rgba(0,0,0,.4),0 1px 0 var(--e),0 3px 6px rgba(0,0,0,.4)}
+.tiles .tile.tshine:active{animation:none}
 </style></head><body>
 <header><div id="logo"></div><h1 id="cn"></h1></header>
 <nav><button id="nH" class="p">🏠 Home / హోమ్</button><button id="nA">ℹ️ About / మన గురించి</button></nav>
@@ -506,7 +522,7 @@ run("getDaily").then(d=>{S.dl=d;S.dlAt=Date.now();if(S.v==="daily")rDaily()}).ca
 const bx=dlBoxes().find(z=>z.id===k),x=bx&&bx.item,fresh=!!(x&&x.d===td);
 if(fresh){const sn=dlSeen();sn[k]=td;try{localStorage.setItem("pol_dseen",JSON.stringify(sn))}catch(e){}}
 app.innerHTML=`${back}<div class="card"><h2 style="text-align:center;margin-bottom:8px"><span style="font-size:36px;display:block;animation:bob2 3s ease-in-out infinite">${K[0]}</span>${K[1]}</h2>
-${x?`<div class="center" style="margin-bottom:10px">${fresh?`<span class="fresh">🆕 ఈ రోజు కొత్త సందేశం</span>`:""}</div><div class="row" style="justify-content:center;margin-bottom:8px"><button id="dfm" style="flex:none;padding:6px 20px">A−</button><button id="dfp" style="flex:none;padding:6px 20px">A+</button></div><div class="sl">${x.t?`<h3 class="sh" id="dsh" style="color:${esc(dtSplit(x.x).c)}">${esc(x.t)}</h3>`:""}<div class="sxh" id="dbx">${dlHtml(dtSplit(x.x).x)}</div></div><a class="btn wa" target="_blank" rel="noopener" style="display:block;margin-top:16px;padding:11px;font-size:15px" href="${esc("https://wa.me/?text="+encodeURIComponent(dlShare(k,x)))}">💬 WhatsApp లో షేర్ చేయండి / Share</a><div class="mu center" style="font-size:11px;margin-top:6px">వెర్షన్ 22-3</div>`:`<p class="mu center">ఇంకా ఏమీ చేర్చలేదు. పాస్టర్ గారు త్వరలో చేరుస్తారు 🙏</p>`}</div>`;
+${x?`<div class="center" style="margin-bottom:10px">${fresh?`<span class="fresh">🆕 ఈ రోజు కొత్త సందేశం</span>`:""}</div><div class="row" style="justify-content:center;margin-bottom:8px"><button id="dfm" style="flex:none;padding:6px 20px">A−</button><button id="dfp" style="flex:none;padding:6px 20px">A+</button></div><div class="sl">${x.t?`<h3 class="sh" id="dsh" style="color:${esc(dtSplit(x.x).c)}">${esc(x.t)}</h3>`:""}<div class="sxh" id="dbx">${dlHtml(dtSplit(x.x).x)}</div></div><a class="btn wa" target="_blank" rel="noopener" style="display:block;margin-top:16px;padding:11px;font-size:15px" href="${esc("https://wa.me/?text="+encodeURIComponent(dlShare(k,x)))}">💬 WhatsApp లో షేర్ చేయండి / Share</a>`:`<p class="mu center">ఇంకా ఏమీ చేర్చలేదు. పాస్టర్ గారు త్వరలో చేరుస్తారు 🙏</p>`}</div>`;
 $("#db").onclick=goBack;
 if(x){let fs=+(localStorage.getItem("pol_dlf")||18)||18;const tz=+dtSplit(x.x).z,ap=()=>{$("#dbx").style.fontSize=fs+"px";if($("#dsh"))$("#dsh").style.fontSize=fs*tz+"px"},z=d=>{fs=Math.max(14,Math.min(36,fs+d));try{localStorage.setItem("pol_dlf",fs)}catch(e){}ap()};ap();$("#dfm").onclick=()=>z(-2);$("#dfp").onclick=()=>z(2)}}
 /* ప్రతి రోజు నోటిఫికేషన్ (Android Chrome లో యాప్ ఇన్‌స్టాల్ చేసినవారికి; ఉచితం) */
